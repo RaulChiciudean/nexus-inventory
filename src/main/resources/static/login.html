@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexusINV - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; background: var(--sidebar-bg);
+        }
+        .login-card {
+            background: white; padding: 40px; border-radius: 20px;
+            width: 100%; max-width: 350px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="logo" style="margin-bottom: 30px; color: var(--accent);">
+            NEXUS<span style="color: #0f172a;">INV</span>
+        </h2>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Username" required style="margin-bottom: 15px;">
+            <input type="password" id="password" placeholder="Password" required style="margin-bottom: 15px;">
+            <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+        </form>
+        <p id="login-error" style="color: var(--danger); font-size: 13px; margin-top: 15px; display: none;">Invalid credentials!</p>
+    </div>
+</div>
+<script>
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+
+        if(user === "admin" && pass === "nexus123") {
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = "index.html";
+        } else {
+            alert("The user or the password are incorrect!");
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+:root {
+    --bg-body: #f8fafc;
+    --sidebar-bg: #0f172a;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --accent: #6366f1;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --input-bg: #f1f5f9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+}
+
+.app-container { display: flex; min-height: 100vh; }
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo { font-size: 24px; font-weight: 800; margin-bottom: 50px; color: var(--accent); }
+.logo span { color: white; }
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+.stat-card label { font-size: 11px; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; }
+.stat-card h2 { margin: 8px 0 0 0; font-size: 22px; }
+
+/* --- Main Content --- */
+.main-content { margin-left: 260px; flex: 1; padding: 40px; }
+
+.action-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 40px;
+}
+
+/* --- Smart Form Grid --- */
+.smart-form {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    align-items: end;
+}
+
+#name { grid-column: span 3; }
+#description { grid-column: span 3; }
+#categoryId { grid-column: span 3; }
+#price { grid-column: span 3; }
+#quantity { grid-column: span 3; }
+#minStock { grid-column: span 3; }
+.btn-primary { grid-column: span 6; }
+#filter-btn { grid-column: span 6; margin-top: 10px; }
+
+.smart-form label { display: none; }
+
+/* Unificăm aspectul tuturor câmpurilor */
+input, textarea, #categoryId, #edit-description {
+    background: var(--input-bg);
+    border: 1px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-family: inherit;
+    font-size: 14px;
+    width: 100%;
+    color: var(--text-main);
+
+    /* Secretul alinierii perfecte: */
+    display: block;
+    height: 48px; /* Forțăm o înălțime fixă pentru toate */
+    line-height: 24px;
+}
+
+/* Ajustare specială pentru Textarea ca să nu poată fi trasă de colț */
+textarea {
+    resize: none;
+    overflow: hidden; /* Împiedică scrollbar-ul inestetic */
+}
+
+/* Stilul de focus rămâne neschimbat */
+input:focus, textarea:focus, #categoryId:focus {
+    border-color: var(--accent);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* --- Modern Table Design --- */
+.table-container { background: transparent; } /* Fundal transparent pentru rânduri tip card */
+
+.styled-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Creează spațiul dintre rânduri */
+}
+
+.styled-table th {
+    padding: 10px 20px;
+    text-align: left;
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.styled-table tr {
+    background: white;
+    transition: all 0.2s ease;
+}
+
+/* Efectul de ridicare la hover */
+.styled-table tr:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.styled-table td {
+    padding: 18px 20px;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Rotunjire colțuri rânduri */
+.styled-table td:first-child {
+    border-left: 1px solid #f1f5f9;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+.styled-table td:last-child {
+    border-right: 1px solid #f1f5f9;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* --- Action Buttons REFINED --- */
+.btn-restock, .btn-action, .btn-edit, .btn-delete {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-restock { background: #f0fdf4; color: #16a34a; border-color: #dcfce7; }
+.btn-restock:hover { background: #16a34a; color: white; }
+
+.btn-action { background: #fffbeb; color: #d97706; border-color: #fef3c7; }
+.btn-action:hover { background: #d97706; color: white; }
+
+.btn-edit { background: #eff6ff; color: #2563eb; border-color: #dbeafe; margin-right: 5px; }
+.btn-edit:hover { background: #2563eb; color: white; }
+
+.btn-delete { background: #fef2f2; color: #dc2626; border-color: #fee2e2; }
+.btn-delete:hover { background: #dc2626; color: white; }
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* --- Badges --- */
+.badge { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.badge.ok { background: #dcfce7; color: #15803d; }
+.badge.low { background: #fee2e2; color: #b91c1c; }
+
+.cat-badge {
+    font-size: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+/* --- Modal Style Updates --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-content .smart-form { display: flex; flex-direction: column; gap: 15px; }
+
+/* Row Highlight States (Subtile) */
+.row-critical { background-color: #fffafa !important; }
+.row-warning { background-color: #fffdf5 !important; }
+
+.text-danger { color: var(--danger); font-weight: 800; }
+.text-warning { color: var(--warning); font-weight: 800; }
+.text-success { color: var(--success); font-weight: 800; }
+
+/* --- Fix Modal (image_4de3e1.png) --- */
+.modal-content {
+    max-width: 400px; /* O lățime mai elegantă */
+    padding: 40px;
+}
+
+.modal-content h3 {
+    margin-bottom: 25px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.modal-content .smart-form input {
+    margin-bottom: 5px;
+    padding: 14px; /* Input-uri mai înalte, mai ușor de apăsat */
+    font-size: 15px;
+}
+
+.modal-content .btn-primary {
+    margin-top: 15px;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Fix Sidebar Stats (image_b5ba05.png) --- */
+.stat-card {
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+}
+
+.stat-card label {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Fix pentru modalul din imaginea image_4de3e1.png */
+.modal-content .smart-form {
+    display: flex !important; /* Trecem de la grid la flex vertical */
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content .smart-form input,
+.modal-content .smart-form textarea {
+    width: 100% !important;
+    grid-column: span 6 !important; /* Override la grid-ul vechi */
+}
