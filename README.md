@@ -1,4 +1,6 @@
 # 🚀 Nexus Inventory Management System
+![App Dashboard](screenshots/dashboard1.png)
+![App Dashboard](screenshots/dashboard2.png)
 
 A modern, full-stack inventory tracking application built with **Spring Boot 3**, **Java 17**, and **Vanilla JavaScript**.
 
